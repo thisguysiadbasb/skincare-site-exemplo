@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* ================= VARIÁVEIS ================= */
         :root {
             --ink: #352d2b;
             --muted: #817875;
@@ -25,66 +24,28 @@
             --whatsapp-dark: #128C7E;
         }
 
-        /* ================= SCROLLBAR PERSONALIZADA ================= */
-        /* Firefox */
-        html {
-            scrollbar-width: thin;
-            scrollbar-color: var(--rose) var(--cream);
-        }
-        
-        /* Chrome, Edge, Safari */
-        ::-webkit-scrollbar {
-            width: 10px;
-            height: 10px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--cream);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--rose);
-            border-radius: 10px;
-            border: 2px solid var(--cream);
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--brown);
-        }
-        ::-webkit-scrollbar-corner {
-            background: var(--cream);
-        }
+        html { scrollbar-width: thin; scrollbar-color: var(--rose) var(--cream); }
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 10px; border: 2px solid var(--cream); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--brown); }
+        ::-webkit-scrollbar-corner { background: var(--cream); }
 
-        /* ================= RESET REFORÇADO ================= */
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        html, body {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: clip;
-        }
-        
+        html, body { width: 100%; max-width: 100%; overflow-x: clip; }
         html { scroll-behavior: smooth; }
-        
-        body { 
-            font-family: var(--fonte-principal); 
-            color: var(--ink); 
-            line-height: 1.6; 
-            background: var(--white); 
+        body {
+            font-family: var(--fonte-principal);
+            color: var(--ink);
+            line-height: 1.6;
+            background: var(--white);
             -webkit-font-smoothing: antialiased;
         }
-        
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
-        
-        img, video, svg {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-        
-        input, button, a {
-            max-width: 100%;
-        }
+        img, video, svg { max-width: 100%; height: auto; display: block; }
+        input, button, a { max-width: 100%; }
 
-        /* ================= CONTAINER FLUIDO ================= */
         .container {
             width: 100%;
             max-width: 1200px;
@@ -92,23 +53,12 @@
             padding-inline: clamp(16px, 4vw, 32px);
         }
 
-        /* ================= CORREÇÃO FLEX/GRID ================= */
-        .hero-content,
-        .hero-image,
-        .about-images,
-        .about-content,
-        .process-image,
-        .process-steps,
-        .product-card,
-        .blog-card,
-        .footer-col,
-        .experts-card,
-        .professional-content,
-        .professional-img {
+        .hero-content, .hero-image, .about-images, .about-content,
+        .process-image, .process-steps, .product-card, .blog-card,
+        .footer-col, .experts-card, .professional-content, .professional-img {
             min-width: 0;
         }
 
-        /* ================= BOTÕES ================= */
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 12px;
             min-height: 48px; padding: 0 26px; border-radius: 100px;
@@ -120,23 +70,170 @@
         .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
         .btn-outline:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
 
-        /* ================= TOP BAR ================= */
         .top-bar { background: var(--blush); text-align: center; padding: 8px; font-size: 10px; color: var(--ink); letter-spacing: 1px; text-transform: uppercase; }
         .top-bar a { color: var(--brown); font-weight: 600; border-bottom: 1px solid var(--brown); }
 
-        /* ================= HEADER ================= */
-        header { 
+        header {
             background: var(--white); padding: 20px 0; border-bottom: 1px solid var(--border);
             position: sticky; top: 0; z-index: 1000; transition: var(--transition);
         }
         header.scrolled { padding: 12px 0; }
-        
-        .header-inner { display: flex; justify-content: space-between; align-items: center; position: relative; }
-        
-        .logo { font-family: var(--fonte-logo); font-size: 26px; font-style: italic; color: var(--ink); font-weight: 600; line-height: 1; z-index: 1002; }
-        .logo span { display: block; font-family: var(--fonte-principal); font-size: 9px; text-transform: uppercase; letter-spacing: 4px; font-style: normal; margin-top: 4px; color: var(--muted); }
-        
-        /* MENU TOGGLE - BASE (desktop esconde) */
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            gap: clamp(18px, 2.2vw, 34px);
+        }
+
+        .logo {
+            font-family: var(--fonte-logo);
+            font-size: 26px;
+            font-style: italic;
+            color: var(--ink);
+            font-weight: 600;
+            line-height: 1;
+            flex-shrink: 0;
+            z-index: 1002;
+        }
+        .logo span {
+            display: block;
+            font-family: var(--fonte-principal);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-style: normal;
+            margin-top: 4px;
+            color: var(--muted);
+        }
+
+        /* ===== NAV DESKTOP ===== */
+        nav {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(18px, 2vw, 32px);
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            white-space: nowrap;
+        }
+
+        nav ul li { flex-shrink: 0; }
+
+        nav ul li a {
+            position: relative;
+            display: block;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 1px;
+            background: var(--ink);
+            transition: var(--transition);
+        }
+        nav ul li a:hover::after { width: 100%; }
+
+        /* ===== HEADER ICONS ===== */
+        .header-icons {
+            display: flex;
+            gap: 18px;
+            font-size: 15px;
+            color: var(--ink);
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .header-icons i { cursor: pointer; transition: var(--transition); }
+        .header-icons i:hover { color: var(--rose); }
+
+        /* ================= LANGUAGE DROPDOWN ================= */
+        .language-dropdown {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .language-current {
+            height: 36px;
+            padding: 0 11px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            color: var(--ink);
+            font-family: var(--fonte-principal);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .language-current:hover {
+            background: var(--cream);
+            border-color: rgba(53,45,43,.22);
+        }
+
+        .language-current .fa-globe { font-size: 13px; }
+        .language-current .fa-chevron-down {
+            font-size: 7px;
+            opacity: .55;
+            transition: transform .3s ease;
+        }
+        .language-dropdown.open .fa-chevron-down { transform: rotate(180deg); }
+
+        .language-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 155px;
+            padding: 6px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 15px 40px rgba(53,45,43,.12);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: .25s ease;
+            z-index: 2000;
+        }
+
+        .language-dropdown.open .language-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .language-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: var(--muted);
+            transition: .2s ease;
+        }
+        .language-menu a span { font-size: 16px; }
+        .language-menu a:hover { background: var(--cream); color: var(--ink); }
+        .language-menu a.active { color: var(--ink); font-weight: 500; }
+
+        /* ================= MENU TOGGLE ================= */
         .menu-toggle {
             display: none;
             width: 44px;
@@ -147,6 +244,7 @@
             position: relative;
             cursor: pointer;
             z-index: 1002;
+            flex-shrink: 0;
         }
         .menu-toggle span {
             position: absolute;
@@ -161,109 +259,111 @@
         .menu-toggle span:last-child { top: 26px; }
         .menu-toggle.active span:first-child { top: 22px; transform: rotate(45deg); }
         .menu-toggle.active span:last-child { top: 22px; transform: rotate(-45deg); }
-        
-        nav ul { display: flex; gap: 30px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; }
-        nav ul li a { transition: var(--transition); position: relative; }
-        nav ul li a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: var(--ink); transition: var(--transition); }
-        nav ul li a:hover::after { width: 100%; }
-        
-        .header-icons { display: flex; gap: 20px; font-size: 15px; color: var(--ink); }
-        .header-icons i { cursor: pointer; transition: var(--transition); }
-        .header-icons i:hover { color: var(--rose); }
 
-        /* ================= MENU MOBILE (BREAKPOINT 900px) ================= */
-        @media (max-width: 900px) {
+        /* ================= MOBILE ≤ 1150px ================= */
+        @media (max-width: 1150px) {
             header { padding: 14px 0; }
             header.scrolled { padding: 10px 0; }
-            
-            /* ORDEM NO HEADER MOBILE: Glass -> 🛍 -> ☰ */
-            .header-inner { justify-content: flex-start; }
-            .logo { order: 1; margin-right: auto; }
-            .header-icons { order: 2; margin-left: auto; margin-right: 8px; }
-            .menu-toggle { order: 3; }
-            nav { order: 4; }
-            
-            /* HAMBÚRGUER FECHADO: participa do header normalmente */
-            .menu-toggle {
-                display: block;
-                position: relative;
-                top: auto;
-                right: auto;
-                width: 44px;
-                height: 44px;
-                flex: 0 0 44px;
-                z-index: 1002;
-            }
 
-            /* HAMBÚRGUER ABERTO (X): vira fixed e fica acima do menu */
+            .header-inner { justify-content: flex-start; gap: 12px; }
+            .logo { order: 1; margin-right: auto; font-size: 22px; }
+            .logo span { font-size: 8px; letter-spacing: 3px; }
+
+            .language-dropdown { order: 2; }
+            .header-icons { order: 3; gap: 14px; }
+            .menu-toggle { order: 4; display: block; }
+
             .menu-toggle.active {
                 position: fixed;
                 top: 18px;
                 right: 18px;
                 z-index: 10000;
             }
-            
-            nav { 
-                position: fixed; 
+
+            nav {
+                position: fixed;
                 inset: 0;
-                width: 100%; 
-                height: 100dvh; 
-                background: rgba(247, 243, 239, .98); 
+                width: 100%;
+                height: 100dvh;
+                background: rgba(247, 243, 239, .98);
                 backdrop-filter: blur(14px);
-                display: flex; 
-                align-items: center; 
-                justify-content: center; 
-                opacity: 0; 
-                visibility: hidden; 
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0;
+                visibility: hidden;
                 pointer-events: none;
                 transform: translateY(-15px);
-                transition: opacity .4s ease, visibility .4s ease, transform .4s ease; 
+                transition: opacity .4s ease, visibility .4s ease, transform .4s ease;
                 z-index: 9999;
+                flex: none;
             }
-            nav.active { 
-                opacity: 1; 
-                visibility: visible; 
-                pointer-events: auto; 
-                transform: translateY(0); 
+            nav.active {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                transform: translateY(0);
             }
-            
-            nav ul { 
+
+            nav ul {
                 counter-reset: menu-item;
-                flex-direction: column; gap: 25px; text-align: left; font-size: 22px; letter-spacing: 2px; 
+                flex-direction: column;
+                gap: 25px;
+                text-align: left;
+                font-size: 22px;
+                letter-spacing: 2px;
+                white-space: normal;
             }
-            nav ul li { 
+            nav ul li {
                 counter-increment: menu-item;
-                display: flex; align-items: center; gap: 15px; 
+                display: flex;
+                align-items: center;
+                gap: 15px;
             }
             nav ul li::before {
                 content: "0" counter(menu-item);
-                font-family: var(--fonte-principal); font-size: 10px; color: var(--muted);
-                letter-spacing: 1px; position: relative; top: -5px;
+                font-family: var(--fonte-principal);
+                font-size: 10px;
+                color: var(--muted);
+                letter-spacing: 1px;
+                position: relative;
+                top: -5px;
             }
-            
-            .header-icons { display: flex; gap: 15px; }
-            .header-icons .fa-search, .header-icons .fa-user { display: none; }
+
+            .header-icons .fa-search,
+            .header-icons .fa-user { display: none; }
             .header-icons .fa-shopping-bag { display: block; font-size: 18px; }
+
+            .language-current {
+                width: 36px;
+                padding: 0;
+                justify-content: center;
+                border-radius: 50%;
+            }
+            .language-current span,
+            .language-current .fa-chevron-down { display: none; }
+
+            .language-menu { right: 0; width: 150px; }
         }
 
         /* ================= HERO ================= */
         .hero { background: var(--cream); padding: 80px 0; overflow: hidden; position: relative; }
         .hero .container { display: flex; align-items: center; gap: 40px; }
         .hero-content { flex: 1; z-index: 2; position: relative; }
-        
+
         .hero-micro { font-size: 10px; text-transform: uppercase; letter-spacing: 4px; color: var(--muted); margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
         .hero-micro::before { content: ''; width: 30px; height: 1px; background: var(--muted); }
 
         .hero h1 { font-family: var(--fonte-logo); font-size: 56px; line-height: 1.1; color: var(--ink); margin-bottom: 25px; font-weight: 400; letter-spacing: -1px; }
         .hero h1 em { font-style: italic; color: var(--brown); }
         .hero p { font-size: 15px; color: var(--muted); margin-bottom: 40px; max-width: 380px; line-height: 1.8; }
-        
+
         .hero-form { display: flex; max-width: 400px; background: var(--white); border-radius: 100px; overflow: hidden; border: 1px solid var(--border); padding: 4px; }
         .hero-form input { flex: 1; padding: 12px 20px; border: none; outline: none; font-family: var(--fonte-principal); font-size: 13px; background: transparent; }
         .hero-form button { border-radius: 100px; padding: 12px 24px; min-height: 40px; font-size: 10px; }
 
         .hero-cta-mobile { display: none; }
-        
+
         .hero-image { flex: 1; display: flex; justify-content: flex-end; position: relative; }
         .hero-image img { width: 100%; max-width: 500px; border-radius: 0 0 0 200px; object-fit: cover; aspect-ratio: 4/5; box-shadow: 20px 20px 0 var(--blush); }
 
@@ -288,10 +388,10 @@
         .offer-img-wrapper { width: 100%; aspect-ratio: 3/4; overflow: hidden; margin-bottom: 25px; border-radius: 0; }
         .offer-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
         .offer-item:hover .offer-img-wrapper img { transform: scale(1.05); }
-        
+
         .offer-item:nth-child(2) { transform: translateY(-40px); }
         .offer-item:nth-child(3) { transform: translateY(20px); }
-        
+
         .offer-number { font-size: 10px; color: var(--blush); letter-spacing: 2px; display: block; margin-bottom: 10px; }
         .offer-item h3 { font-size: 14px; text-transform: uppercase; margin-bottom: 8px; font-weight: 500; letter-spacing: 2px; }
         .offer-item p { font-size: 12px; color: #dcdcdc; }
@@ -325,13 +425,13 @@
         .products h2 { font-family: var(--fonte-logo); font-size: 34px; color: var(--ink); margin-bottom: 60px; font-weight: 400; letter-spacing: 1px; }
         .products-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; margin-bottom: 60px; }
         .product-card { text-align: left; }
-        
+
         .product-img { position: relative; margin-bottom: 20px; overflow: hidden; background: var(--cream); }
         .product-img img { width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: transform 0.6s ease; }
         .product-card:hover .product-img img { transform: scale(1.05); }
-        
+
         .sale-badge { position: absolute; top: 15px; left: 15px; background: var(--ink); color: var(--white); padding: 4px 12px; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; z-index: 2; }
-        
+
         .btn-add {
             position: absolute; left: 15px; right: 15px; bottom: 15px;
             opacity: 0; transform: translateY(10px); pointer-events: none;
@@ -387,7 +487,6 @@
             justify-content: center;
             overflow: hidden;
         }
-
         .map-section > img {
             position: absolute;
             inset: 0;
@@ -397,7 +496,6 @@
             opacity: .4;
             filter: grayscale(100%);
         }
-
         .contact-card {
             position: relative;
             z-index: 2;
@@ -407,26 +505,10 @@
             background: var(--white);
             text-align: center;
             box-shadow: 0 20px 50px rgba(0,0,0,.08);
-            top: auto;
-            left: auto;
-            transform: none;
         }
+        .contact-card h3 { font-family: var(--fonte-logo); font-size: 28px; margin-bottom: 25px; color: var(--ink); font-weight: 400; }
+        .contact-card p { font-size: 14px; color: var(--muted); margin-bottom: 10px; line-height: 1.8; }
 
-        .contact-card h3 {
-            font-family: var(--fonte-logo);
-            font-size: 28px;
-            margin-bottom: 25px;
-            color: var(--ink);
-            font-weight: 400;
-        }
-
-        .contact-card p {
-            font-size: 14px;
-            color: var(--muted);
-            margin-bottom: 10px;
-            line-height: 1.8;
-        }
-        
         footer { background: var(--ink); color: var(--white); padding: 80px 0 30px; }
         .footer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 60px; }
         .footer-logo { font-family: var(--fonte-logo); font-size: 28px; font-style: italic; margin-bottom: 20px; }
@@ -440,7 +522,7 @@
         .footer-social i:hover { color: var(--rose); }
         .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 30px; font-size: 11px; color: #666; letter-spacing: 1px; }
 
-        /* ================= BOTÃO FLUTUANTE WHATSAPP ================= */
+        /* ================= WHATSAPP ================= */
         .whatsapp-float {
             position: fixed;
             bottom: 30px;
@@ -479,8 +561,6 @@
             70% { transform: scale(1.4); opacity: 0; }
             100% { transform: scale(1.4); opacity: 0; }
         }
-
-        /* Tooltip do WhatsApp (opcional, aparece no hover em desktop) */
         .whatsapp-tooltip {
             position: absolute;
             right: 75px;
@@ -508,22 +588,11 @@
             border-style: solid;
             border-color: transparent transparent transparent var(--ink);
         }
-        .whatsapp-float:hover .whatsapp-tooltip {
-            opacity: 1;
-            visibility: visible;
-        }
+        .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; visibility: visible; }
 
         @media (max-width: 768px) {
-            .whatsapp-float {
-                width: 55px;
-                height: 55px;
-                font-size: 28px;
-                bottom: 20px;
-                right: 20px;
-            }
-            .whatsapp-tooltip {
-                display: none;
-            }
+            .whatsapp-float { width: 55px; height: 55px; font-size: 28px; bottom: 20px; right: 20px; }
+            .whatsapp-tooltip { display: none; }
         }
 
         /* ================= ANIMAÇÕES ================= */
@@ -532,14 +601,11 @@
 
         .products-grid .product-card:nth-child(2),
         .blog-grid .blog-card:nth-child(2) { transition-delay: .08s; }
-
         .products-grid .product-card:nth-child(3),
         .blog-grid .blog-card:nth-child(3) { transition-delay: .16s; }
-
         .products-grid .product-card:nth-child(4) { transition-delay: .24s; }
 
         /* ================= RESPONSIVIDADE ================= */
-        
         @media (max-width: 1100px) {
             .hero h1 { font-size: 48px; }
             .about-content h2, .process-header h2 { font-size: 36px; }
@@ -551,18 +617,18 @@
             .hero-image, .about-images { margin-top: 50px; width: 100%; display: flex; justify-content: center; }
             .hero-image img { border-radius: 0 0 0 150px; box-shadow: 15px 15px 0 var(--blush); }
             .about-img-small { left: 50%; transform: translateX(-50%); bottom: -40px; }
-            
+
             .offer-item:nth-child(2),
             .offer-item:nth-child(3) { transform: none; }
-            
+
             .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
             .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .offers-grid { flex-direction: column; align-items: center; gap: 50px; }
             .hero-form { margin: 0 auto; }
-            
+
             .process-grid { grid-template-columns: 1fr; gap: 50px; }
             .process-image img { max-height: 500px; border-radius: 0 0 0 100px; }
-            
+
             .hero h1 { font-size: 44px; }
             .about-content h2 { font-size: 34px; }
             .offers h2 { font-size: 30px; }
@@ -570,15 +636,8 @@
             .scroll-hint { display: none; }
         }
 
-        /* ================= CORREÇÃO REAL MOBILE ================= */
         @media (max-width: 768px) {
-
-            .container {
-                width: 100%;
-                max-width: 100%;
-                padding-left: 20px;
-                padding-right: 20px;
-            }
+            .container { width: 100%; max-width: 100%; padding-left: 20px; padding-right: 20px; }
 
             .blog { padding-left: 20px; padding-right: 20px; }
             .blog-grid { width: 100%; margin: 0; }
@@ -589,57 +648,37 @@
             .hero { padding: 45px 0 30px; }
             .hero h1 { font-size: 36px; }
             .hero p { font-size: 14px; margin: 0 auto 30px; }
-            
+
             .hero-form { display: none; }
             .hero-cta-mobile { display: inline-flex; margin: 0 auto; }
-            
+
             .hero-image { width: calc(100% - 10px); margin-inline: auto; }
             .hero-image img { max-width: 100%; max-height: 520px; object-fit: cover; box-shadow: 8px 8px 0 var(--blush); }
-            
+
             .about, .experts, .professional, .products, .how-it-works, .blog, .testimonials { padding-top: 65px; padding-bottom: 65px; }
             .about-img-small { width: 140px; height: 140px; }
             .experts-card { padding: 35px; }
             .experts-card h3 { font-size: 22px; }
-            
+
             .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
             .product-img img { height: auto; aspect-ratio: 4 / 5; }
-            
+
             .video-container img { height: 250px; }
             .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
             .footer-social { justify-content: center; }
             .about-content h2, .offers h2, .experts h2, .products h2, .how-it-works h2, .testimonials h2, .blog h2, .process-header h2 { font-size: 26px; }
-            
+
             .step-item { padding: 25px 0; }
             .step-number { font-size: 22px; min-width: 40px; }
             .step-content h3 { font-size: 18px; }
 
-            .map-section {
-                min-height: auto;
-                display: block;
-                overflow: hidden;
-            }
-
-            .map-section > img {
-                position: relative;
-                inset: auto;
-                width: 100%;
-                height: 280px;
-                object-fit: cover;
-            }
-
-            .contact-card {
-                width: 100%;
-                max-width: none;
-                margin: 0;
-                padding: 45px 20px;
-                box-shadow: none;
-            }
-
+            .map-section { min-height: auto; display: block; overflow: hidden; }
+            .map-section > img { position: relative; inset: auto; width: 100%; height: 280px; object-fit: cover; }
+            .contact-card { width: 100%; max-width: none; margin: 0; padding: 45px 20px; box-shadow: none; }
             .contact-card h3 { font-size: 26px; }
             .contact-card .btn { max-width: 100%; }
         }
 
-        /* Mobile pequeno */
         @media (max-width: 600px) {
             .process-section { padding: 70px 0; }
             .process-header { margin-bottom: 45px; }
@@ -651,18 +690,15 @@
             .step-content p { overflow-wrap: anywhere; }
         }
 
-        /* Mobile muito pequeno */
         @media (max-width: 480px) {
             .hero h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
             .top-bar { font-size: 9px; padding-inline: 15px; }
-            
             .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
             .product-card h4 { font-size: 16px; }
             .price { font-size: 12px; }
             .blog-grid { grid-template-columns: 1fr; }
         }
 
-        /* Muito pequeno */
         @media (max-width: 340px) {
             .products-grid { grid-template-columns: 1fr; }
         }
@@ -670,7 +706,7 @@
 </head>
 <body>
 
-    <div class="top-bar">
+    <div class="top-bar" data-i18n="top-bar">
         Complimentary beauty gift with orders over $100. <a href="#">Discover</a>
     </div>
 
@@ -679,7 +715,7 @@
             <div class="logo">
                 <i>G</i>lass <span>SKIN EFFECT</span>
             </div>
-            
+
             <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
                 <span></span>
                 <span></span>
@@ -687,19 +723,40 @@
 
             <nav id="mainNav">
                 <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Skin Care</a></li>
-                    <li><a href="#">Body Care</a></li>
-                    <li><a href="#">Treatments</a></li>
-                    <li><a href="#">Journal</a></li>
-                    <li><a href="#">Contact</a></li>
+                    <li><a href="#" data-i18n="nav-home">Home</a></li>
+                    <li><a href="#" data-i18n="nav-about">Sobre</a></li>
+                    <li><a href="#" data-i18n="nav-skincare">Skincare</a></li>
+                    <li><a href="#" data-i18n="nav-bodycare">Corpo</a></li>
+                    <li><a href="#" data-i18n="nav-treatments">Tratamentos</a></li>
+                    <li><a href="#" data-i18n="nav-journal">Jornal</a></li>
+                    <li><a href="#" data-i18n="nav-contact">Contato</a></li>
                 </ul>
             </nav>
+
             <div class="header-icons">
                 <i class="fas fa-search"></i>
                 <i class="far fa-user"></i>
                 <i class="fas fa-shopping-bag"></i>
+
+                <div class="language-dropdown">
+                    <button class="language-current" id="languageBtn" type="button" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLangLabel">PT</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+
+                    <div class="language-menu" id="languageMenu">
+                        <a href="?lang=pt" class="active" data-lang="pt">
+                            <span>🇧🇷</span> Português
+                        </a>
+                        <a href="?lang=es" data-lang="es">
+                            <span>🇪🇸</span> Español
+                        </a>
+                        <a href="?lang=en" data-lang="en">
+                            <span>🇬🇧</span> English
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
@@ -707,22 +764,22 @@
     <section class="hero">
         <div class="container">
             <div class="hero-content fade-up">
-                <div class="hero-micro">100% Organic · Natural Skincare</div>
-                <h1>Naturally <em>Yours</em><br>Organic Skincare</h1>
-                <p>Elevate your daily ritual with high-performance botanicals, crafted for your everyday glow.</p>
-                
+                <div class="hero-micro" data-i18n="hero-micro">100% Organic · Natural Skincare</div>
+                <h1 data-i18n="hero-title">Naturally <em>Yours</em><br>Organic Skincare</h1>
+                <p data-i18n="hero-desc">Elevate your daily ritual with high-performance botanicals, crafted for your everyday glow.</p>
+
                 <form class="hero-form">
-                    <input type="email" placeholder="Enter your email address">
-                    <button type="submit" class="btn">Notify Me <i class="fas fa-arrow-right" style="font-size: 10px;"></i></button>
+                    <input type="email" placeholder="Enter your email address" data-i18n-placeholder="hero-placeholder">
+                    <button type="submit" class="btn" data-i18n="hero-btn">Notify Me <i class="fas fa-arrow-right" style="font-size: 10px;"></i></button>
                 </form>
-                
-                <a href="#" class="btn hero-cta-mobile">Discover the Collection <i class="fas fa-arrow-right" style="font-size: 10px;"></i></a>
+
+                <a href="#" class="btn hero-cta-mobile" data-i18n="hero-cta">Discover the Collection <i class="fas fa-arrow-right" style="font-size: 10px;"></i></a>
             </div>
             <div class="hero-image fade-up">
                 <img src="image.png" alt="Modelo Skincare">
             </div>
         </div>
-        <div class="scroll-hint">Scroll to discover</div>
+        <div class="scroll-hint" data-i18n="scroll-hint">Scroll to discover</div>
     </section>
 
     <section class="about container">
@@ -731,40 +788,40 @@
             <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Ingredientes naturais" class="about-img-small">
         </div>
         <div class="about-content fade-up">
-            <h2>Our <em>Story</em></h2>
-            <p>Welcome to Glass Skin Effect. We are a home-based organic skincare manufacturer dedicated to bringing you a range of high-quality products made from 100% organic ingredients.</p>
-            <p>Every formula is crafted with intention, blending science and nature to create a ritual that nourishes your skin and elevates your senses.</p>
-            <a href="#" class="btn btn-outline">Discover More <i class="fas fa-arrow-right" style="font-size: 10px;"></i></a>
+            <h2 data-i18n="about-title">Our <em>Story</em></h2>
+            <p data-i18n="about-p1">Welcome to Glass Skin Effect. We are a home-based organic skincare manufacturer dedicated to bringing you a range of high-quality products made from 100% organic ingredients.</p>
+            <p data-i18n="about-p2">Every formula is crafted with intention, blending science and nature to create a ritual that nourishes your skin and elevates your senses.</p>
+            <a href="#" class="btn btn-outline" data-i18n="about-btn">Discover More <i class="fas fa-arrow-right" style="font-size: 10px;"></i></a>
         </div>
     </section>
 
     <section class="offers">
         <div class="container">
-            <h2 class="fade-up">Our Expertise</h2>
+            <h2 class="fade-up" data-i18n="offers-title">Our Expertise</h2>
             <div class="offers-grid">
                 <div class="offer-item fade-up">
                     <div class="offer-img-wrapper">
                         <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Organic Solution">
                     </div>
                     <span class="offer-number">01</span>
-                    <h3>Organic Solution</h3>
-                    <p>Pure botanical extracts</p>
+                    <h3 data-i18n="offer-1-title">Organic Solution</h3>
+                    <p data-i18n="offer-1-desc">Pure botanical extracts</p>
                 </div>
                 <div class="offer-item fade-up">
                     <div class="offer-img-wrapper">
                         <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Treatment">
                     </div>
                     <span class="offer-number">02</span>
-                    <h3>Treatment</h3>
-                    <p>Targeted skin therapies</p>
+                    <h3 data-i18n="offer-2-title">Treatment</h3>
+                    <p data-i18n="offer-2-desc">Targeted skin therapies</p>
                 </div>
                 <div class="offer-item fade-up">
                     <div class="offer-img-wrapper">
                         <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Excellent Offers">
                     </div>
                     <span class="offer-number">03</span>
-                    <h3>Products</h3>
-                    <p>Curated skincare essentials</p>
+                    <h3 data-i18n="offer-3-title">Products</h3>
+                    <p data-i18n="offer-3-desc">Curated skincare essentials</p>
                 </div>
             </div>
         </div>
@@ -773,8 +830,8 @@
     <section class="process-section">
         <div class="container">
             <div class="process-header fade-up">
-                <h2>Your Journey to <em>Radiance</em></h2>
-                <p>A personalized approach to skincare, designed to deliver visible results at every step.</p>
+                <h2 data-i18n="process-title">Your Journey to <em>Radiance</em></h2>
+                <p data-i18n="process-desc">A personalized approach to skincare, designed to deliver visible results at every step.</p>
             </div>
             <div class="process-grid">
                 <div class="process-image fade-up">
@@ -784,29 +841,29 @@
                     <div class="step-item fade-up">
                         <div class="step-number">01</div>
                         <div class="step-content">
-                            <h3>Consultation</h3>
-                            <p>We begin with a detailed analysis of your skin's unique needs and concerns.</p>
+                            <h3 data-i18n="step-1-title">Consultation</h3>
+                            <p data-i18n="step-1-desc">We begin with a detailed analysis of your skin's unique needs and concerns.</p>
                         </div>
                     </div>
                     <div class="step-item fade-up">
                         <div class="step-number">02</div>
                         <div class="step-content">
-                            <h3>Personal Routine</h3>
-                            <p>Receive a tailored regimen featuring our organic, high-performance formulations.</p>
+                            <h3 data-i18n="step-2-title">Personal Routine</h3>
+                            <p data-i18n="step-2-desc">Receive a tailored regimen featuring our organic, high-performance formulations.</p>
                         </div>
                     </div>
                     <div class="step-item fade-up">
                         <div class="step-number">03</div>
                         <div class="step-content">
-                            <h3>Treatment</h3>
-                            <p>Experience professional-grade treatments designed to restore and rejuvenate.</p>
+                            <h3 data-i18n="step-3-title">Treatment</h3>
+                            <p data-i18n="step-3-desc">Experience professional-grade treatments designed to restore and rejuvenate.</p>
                         </div>
                     </div>
                     <div class="step-item fade-up">
                         <div class="step-number">04</div>
                         <div class="step-content">
-                            <h3>Follow-up</h3>
-                            <p>Ongoing support and adjustments to ensure your skin continues to thrive.</p>
+                            <h3 data-i18n="step-4-title">Follow-up</h3>
+                            <p data-i18n="step-4-desc">Ongoing support and adjustments to ensure your skin continues to thrive.</p>
                         </div>
                     </div>
                 </div>
@@ -815,52 +872,52 @@
     </section>
 
     <section class="products container">
-        <h2 class="fade-up">Bestsellers</h2>
+        <h2 class="fade-up" data-i18n="products-title">Bestsellers</h2>
         <div class="products-grid">
             <div class="product-card fade-up">
                 <div class="product-img">
-                    <span class="sale-badge">Sale</span>
+                    <span class="sale-badge" data-i18n="sale-badge">Sale</span>
                     <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Age Reverse Serum">
-                    <button class="btn-add">Add to Bag <i class="fas fa-shopping-bag"></i></button>
+                    <button class="btn-add" data-i18n="add-to-bag">Add to Bag <i class="fas fa-shopping-bag"></i></button>
                 </div>
-                <div class="product-category">Serum</div>
-                <h4>Age Reverse Serum</h4>
+                <div class="product-category" data-i18n="prod-1-cat">Serum</div>
+                <h4 data-i18n="prod-1-title">Age Reverse Serum</h4>
                 <div class="price">$45.00 <span class="old-price">$50.00</span></div>
             </div>
             <div class="product-card fade-up">
                 <div class="product-img">
-                    <span class="sale-badge">Sale</span>
+                    <span class="sale-badge" data-i18n="sale-badge">Sale</span>
                     <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Balancing Face Toner">
-                    <button class="btn-add">Add to Bag <i class="fas fa-shopping-bag"></i></button>
+                    <button class="btn-add" data-i18n="add-to-bag">Add to Bag <i class="fas fa-shopping-bag"></i></button>
                 </div>
-                <div class="product-category">Toner</div>
-                <h4>Balancing Face Toner</h4>
+                <div class="product-category" data-i18n="prod-2-cat">Toner</div>
+                <h4 data-i18n="prod-2-title">Balancing Face Toner</h4>
                 <div class="price">$30.00 <span class="old-price">$35.00</span></div>
             </div>
             <div class="product-card fade-up">
                 <div class="product-img">
                     <img src="https://images.unsplash.com/photo-1600634999633-eb2e1437249a?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Brightening Body Milk">
-                    <button class="btn-add">Add to Bag <i class="fas fa-shopping-bag"></i></button>
+                    <button class="btn-add" data-i18n="add-to-bag">Add to Bag <i class="fas fa-shopping-bag"></i></button>
                 </div>
-                <div class="product-category">Body</div>
-                <h4>Brightening Body Milk</h4>
+                <div class="product-category" data-i18n="prod-3-cat">Body</div>
+                <h4 data-i18n="prod-3-title">Brightening Body Milk</h4>
                 <div class="price">$25.00</div>
             </div>
             <div class="product-card fade-up">
                 <div class="product-img">
                     <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Brightening Body Wash">
-                    <button class="btn-add">Add to Bag <i class="fas fa-shopping-bag"></i></button>
+                    <button class="btn-add" data-i18n="add-to-bag">Add to Bag <i class="fas fa-shopping-bag"></i></button>
                 </div>
-                <div class="product-category">Body</div>
-                <h4>Brightening Body Wash</h4>
+                <div class="product-category" data-i18n="prod-4-cat">Body</div>
+                <h4 data-i18n="prod-4-title">Brightening Body Wash</h4>
                 <div class="price">$20.00</div>
             </div>
         </div>
-        <a href="#" class="btn btn-outline fade-up">View All Products <i class="fas fa-arrow-right" style="font-size: 10px;"></i></a>
+        <a href="#" class="btn btn-outline fade-up" data-i18n="view-all">View All Products <i class="fas fa-arrow-right" style="font-size: 10px;"></i></a>
     </section>
 
     <section class="how-it-works container">
-        <h2 class="fade-up">The Ritual</h2>
+        <h2 class="fade-up" data-i18n="ritual-title">The Ritual</h2>
         <div class="video-container fade-up">
             <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Vídeo Skincare">
             <div class="play-button">
@@ -871,39 +928,39 @@
 
     <section class="testimonials">
         <div class="container">
-            <h2 class="fade-up">Words from our community</h2>
+            <h2 class="fade-up" data-i18n="testimonial-title">Words from our community</h2>
             <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Cliente" class="testimonial-avatar fade-up">
-            <p class="testimonial-text fade-up">"The Age Reverse Serum completely transformed my skin. It's the first product that actually delivers on its promise. My complexion has never looked healthier."</p>
+            <p class="testimonial-text fade-up" data-i18n="testimonial-text">"The Age Reverse Serum completely transformed my skin. It's the first product that actually delivers on its promise. My complexion has never looked healthier."</p>
             <div class="testimonial-author fade-up">— Kathryn M.</div>
         </div>
     </section>
 
     <section class="blog container">
-        <h2 class="fade-up">The Journal</h2>
+        <h2 class="fade-up" data-i18n="blog-title">The Journal</h2>
         <div class="blog-grid">
             <div class="blog-card fade-up">
                 <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog 1">
-                <div class="blog-category">Skin Advice</div>
-                <h4>Skin Care advice from a dermatologist</h4>
+                <div class="blog-category" data-i18n="blog-1-cat">Skin Advice</div>
+                <h4 data-i18n="blog-1-title">Skin Care advice from a dermatologist</h4>
                 <div class="blog-meta">April 25, 2023 · 0 Comments</div>
-                <p>We believe that beauty is a secret mirror. Discover the daily habits that promote radiant skin.</p>
-                <a href="#" class="blog-link">Read Article</a>
+                <p data-i18n="blog-1-desc">We believe that beauty is a secret mirror. Discover the daily habits that promote radiant skin.</p>
+                <a href="#" class="blog-link" data-i18n="read-article">Read Article</a>
             </div>
             <div class="blog-card fade-up">
                 <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog 2">
-                <div class="blog-category">Wellness</div>
-                <h4>Inner Beauty is the best beauty</h4>
+                <div class="blog-category" data-i18n="blog-2-cat">Wellness</div>
+                <h4 data-i18n="blog-2-title">Inner Beauty is the best beauty</h4>
                 <div class="blog-meta">April 25, 2023 · 0 Comments</div>
-                <p>Nourish your body from within. Exploring the connection between diet and a glowing complexion.</p>
-                <a href="#" class="blog-link">Read Article</a>
+                <p data-i18n="blog-2-desc">Nourish your body from within. Exploring the connection between diet and a glowing complexion.</p>
+                <a href="#" class="blog-link" data-i18n="read-article">Read Article</a>
             </div>
             <div class="blog-card fade-up">
                 <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog 3">
-                <div class="blog-category">Rituals</div>
-                <h4>The Art of Slowing Down</h4>
+                <div class="blog-category" data-i18n="blog-3-cat">Rituals</div>
+                <h4 data-i18n="blog-3-title">The Art of Slowing Down</h4>
                 <div class="blog-meta">April 25, 2023 · 0 Comments</div>
-                <p>Transform your skincare routine into a mindful ritual. Tips for a more intentional evening.</p>
-                <a href="#" class="blog-link">Read Article</a>
+                <p data-i18n="blog-3-desc">Transform your skincare routine into a mindful ritual. Tips for a more intentional evening.</p>
+                <a href="#" class="blog-link" data-i18n="read-article">Read Article</a>
             </div>
         </div>
     </section>
@@ -915,7 +972,7 @@
             <p>77 Anna St,</p>
             <p>Santa London W1F 0BB</p>
             <p>Mon — 020 1234 6789</p>
-            <a href="#" class="btn" style="margin-top: 25px; font-size: 10px; padding: 12px 30px;">Get Directions <i class="fas fa-arrow-right" style="font-size: 9px;"></i></a>
+            <a href="#" class="btn" style="margin-top: 25px; font-size: 10px; padding: 12px 30px;" data-i18n="directions">Get Directions <i class="fas fa-arrow-right" style="font-size: 9px;"></i></a>
         </div>
     </div>
 
@@ -925,27 +982,27 @@
                 <div class="footer-logo"><i>G</i>lass <span>SKIN EFFECT</span></div>
             </div>
             <div class="footer-col">
-                <h4>Treatments</h4>
+                <h4 data-i18n="footer-treatments">Treatments</h4>
                 <ul>
-                    <li><a href="#">Skin Care</a></li>
-                    <li><a href="#">Body Care</a></li>
-                    <li><a href="#">Nail</a></li>
-                    <li><a href="#">Appliances</a></li>
+                    <li><a href="#" data-i18n="nav-skincare">Skincare</a></li>
+                    <li><a href="#" data-i18n="nav-bodycare">Corpo</a></li>
+                    <li><a href="#" data-i18n="footer-nail">Nail</a></li>
+                    <li><a href="#" data-i18n="footer-appliances">Appliances</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Quick Links</h4>
+                <h4 data-i18n="footer-quick">Quick Links</h4>
                 <ul>
-                    <li><a href="#">About us</a></li>
-                    <li><a href="#">Contact us</a></li>
-                    <li><a href="#">Journal</a></li>
-                    <li><a href="#">FAQ</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#" data-i18n="footer-about">About us</a></li>
+                    <li><a href="#" data-i18n="footer-contact">Contact us</a></li>
+                    <li><a href="#" data-i18n="nav-journal">Journal</a></li>
+                    <li><a href="#" data-i18n="footer-faq">FAQ</a></li>
+                    <li><a href="#" data-i18n="footer-privacy">Privacy Policy</a></li>
+                    <li><a href="#" data-i18n="footer-terms">Terms and Conditions</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Contact</h4>
+                <h4 data-i18n="footer-contact-title">Contact</h4>
                 <ul>
                     <li>77 Anna St,</li>
                     <li>Santa London W1F 0BB</li>
@@ -959,23 +1016,319 @@
                 </div>
             </div>
         </div>
-        <div class="footer-bottom">
+        <div class="footer-bottom" data-i18n="footer-bottom">
             &copy; 2023 Glass Skin Effect. All rights reserved.
         </div>
     </footer>
 
-    <!-- BOTÃO FLUTUANTE WHATSAPP -->
-    <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos%20da%20Glass%20Skin%20Effect." 
-       class="whatsapp-float" 
-       target="_blank" 
+    <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos%20da%20Glass%20Skin%20Effect."
+       class="whatsapp-float"
+       target="_blank"
        rel="noopener noreferrer"
        aria-label="Fale conosco pelo WhatsApp">
         <i class="fab fa-whatsapp"></i>
-        <span class="whatsapp-tooltip">Fale conosco</span>
+        <span class="whatsapp-tooltip" data-i18n="whatsapp-tooltip">Fale conosco</span>
     </a>
 
     <script>
-        // MENU MOBILE
+        const translations = {
+            pt: {
+                "top-bar": 'Complimentary beauty gift with orders over $100. <a href="#">Discover</a>',
+                "nav-home": "Home",
+                "nav-about": "Sobre",
+                "nav-skincare": "Skincare",
+                "nav-bodycare": "Corpo",
+                "nav-treatments": "Tratamentos",
+                "nav-journal": "Jornal",
+                "nav-contact": "Contato",
+                "hero-micro": "100% Orgânico · Skincare Natural",
+                "hero-title": "Naturalmente <em>Seu</em><br>Skincare Orgânico",
+                "hero-desc": "Eleve seu ritual diário com botânicos de alta performance, criados para o seu brilho de todos os dias.",
+                "hero-placeholder": "Digite seu e-mail",
+                "hero-btn": 'Notifique-me <i class="fas fa-arrow-right" style="font-size: 10px;"></i>',
+                "hero-cta": 'Descubra a Coleção <i class="fas fa-arrow-right" style="font-size: 10px;"></i>',
+                "scroll-hint": "Role para descobrir",
+                "about-title": "Nossa <em>História</em>",
+                "about-p1": "Bem-vindo à Glass Skin Effect. Somos um fabricante de skincare orgânico caseiro dedicado a trazer uma linha de produtos de alta qualidade feitos com ingredientes 100% orgânicos.",
+                "about-p2": "Cada fórmula é elaborada com intenção, combinando ciência e natureza para criar um ritual que nutre sua pele e eleva seus sentidos.",
+                "about-btn": 'Descubra Mais <i class="fas fa-arrow-right" style="font-size: 10px;"></i>',
+                "offers-title": "Nossa Expertise",
+                "offer-1-title": "Solução Orgânica",
+                "offer-1-desc": "Extratos botânicos puros",
+                "offer-2-title": "Tratamento",
+                "offer-2-desc": "Terapias direcionadas para a pele",
+                "offer-3-title": "Produtos",
+                "offer-3-desc": "Essenciais de skincare selecionados",
+                "process-title": "Sua Jornada para o <em>Brilho</em>",
+                "process-desc": "Uma abordagem personalizada para o skincare, projetada para entregar resultados visíveis em cada etapa.",
+                "step-1-title": "Consulta",
+                "step-1-desc": "Começamos com uma análise detalhada das necessidades e preocupações únicas da sua pele.",
+                "step-2-title": "Rotina Pessoal",
+                "step-2-desc": "Receba um regime personalizado com nossas formulações orgânicas de alta performance.",
+                "step-3-title": "Tratamento",
+                "step-3-desc": "Experimente tratamentos de nível profissional projetados para restaurar e rejuvenescer.",
+                "step-4-title": "Acompanhamento",
+                "step-4-desc": "Suporte contínuo e ajustes para garantir que sua pele continue a prosperar.",
+                "products-title": "Mais Vendidos",
+                "sale-badge": "Promoção",
+                "add-to-bag": 'Adicionar <i class="fas fa-shopping-bag"></i>',
+                "prod-1-cat": "Sérum",
+                "prod-1-title": "Sérum Age Reverse",
+                "prod-2-cat": "Tônico",
+                "prod-2-title": "Tônico Facial Equilibrante",
+                "prod-3-cat": "Corpo",
+                "prod-3-title": "Leite Corporal Iluminador",
+                "prod-4-cat": "Corpo",
+                "prod-4-title": "Gel de Banho Iluminador",
+                "view-all": 'Ver Todos os Produtos <i class="fas fa-arrow-right" style="font-size: 10px;"></i>',
+                "ritual-title": "O Ritual",
+                "testimonial-title": "Palavras da nossa comunidade",
+                "testimonial-text": '"O Sérum Age Reverse transformou completamente minha pele. É o primeiro produto que realmente cumpre o que promete. Minha pele nunca pareceu tão saudável."',
+                "blog-title": "O Jornal",
+                "blog-1-cat": "Dicas de Pele",
+                "blog-1-title": "Dicas de cuidados com a pele de uma dermatologista",
+                "blog-1-desc": "Acreditamos que a beleza é um espelho secreto. Descubra os hábitos diários que promovem uma pele radiante.",
+                "blog-2-cat": "Bem-estar",
+                "blog-2-title": "A beleza interior é a melhor beleza",
+                "blog-2-desc": "Nutra seu corpo por dentro. Explorando a conexão entre dieta e uma pele radiante.",
+                "blog-3-cat": "Rituais",
+                "blog-3-title": "A Arte de Desacelerar",
+                "blog-3-desc": "Transforme sua rotina de skincare em um ritual consciente. Dicas para uma noite mais intencional.",
+                "read-article": "Ler Artigo",
+                "directions": 'Obter Direções <i class="fas fa-arrow-right" style="font-size: 9px;"></i>',
+                "footer-treatments": "Tratamentos",
+                "footer-nail": "Unhas",
+                "footer-appliances": "Aparelhos",
+                "footer-quick": "Links Rápidos",
+                "footer-about": "Sobre nós",
+                "footer-contact": "Fale conosco",
+                "footer-faq": "FAQ",
+                "footer-privacy": "Política de Privacidade",
+                "footer-terms": "Termos e Condições",
+                "footer-contact-title": "Contato",
+                "footer-bottom": "&copy; 2023 Glass Skin Effect. Todos os direitos reservados.",
+                "whatsapp-tooltip": "Fale conosco"
+            },
+            es: {
+                "top-bar": 'Regalo de belleza de cortesía con pedidos superiores a $100. <a href="#">Descubrir</a>',
+                "nav-home": "Inicio",
+                "nav-about": "Sobre Nosotros",
+                "nav-skincare": "Skincare",
+                "nav-bodycare": "Cuerpo",
+                "nav-treatments": "Tratamientos",
+                "nav-journal": "Diario",
+                "nav-contact": "Contacto",
+                "hero-micro": "100% Orgánico · Cuidado Natural",
+                "hero-title": "Naturalmente <em>Tuyo</em><br>Cuidado Orgánico",
+                "hero-desc": "Eleva tu ritual diario con botánicos de alto rendimiento, creados para tu brillo de todos los días.",
+                "hero-placeholder": "Ingresa tu correo electrónico",
+                "hero-btn": 'Notificarme <i class="fas fa-arrow-right" style="font-size: 10px;"></i>',
+                "hero-cta": 'Descubre la Colección <i class="fas fa-arrow-right" style="font-size: 10px;"></i>',
+                "scroll-hint": "Desplázate para descubrir",
+                "about-title": "Nuestra <em>Historia</em>",
+                "about-p1": "Bienvenido a Glass Skin Effect. Somos un fabricante de cuidado orgánico para la piel en casa, dedicado a ofrecerte una gama de productos de alta calidad elaborados con ingredientes 100% orgánicos.",
+                "about-p2": "Cada fórmula está elaborada con intención, combinando ciencia y naturaleza para crear un ritual que nutre tu piel y eleva tus sentidos.",
+                "about-btn": 'Descubre Más <i class="fas fa-arrow-right" style="font-size: 10px;"></i>',
+                "offers-title": "Nuestra Experiencia",
+                "offer-1-title": "Solución Orgánica",
+                "offer-1-desc": "Extractos botánicos puros",
+                "offer-2-title": "Tratamiento",
+                "offer-2-desc": "Terapias dirigidas para la piel",
+                "offer-3-title": "Productos",
+                "offer-3-desc": "Esenciales de cuidado seleccionados",
+                "process-title": "Tu Viaje hacia el <em>Brillo</em>",
+                "process-desc": "Un enfoque personalizado para el cuidado de la piel, diseñado para entregar resultados visibles en cada paso.",
+                "step-1-title": "Consulta",
+                "step-1-desc": "Comenzamos con un análisis detallado de las necesidades y preocupaciones únicas de tu piel.",
+                "step-2-title": "Rutina Personal",
+                "step-2-desc": "Recibe un régimen personalizado con nuestras formulaciones orgánicas de alto rendimiento.",
+                "step-3-title": "Tratamiento",
+                "step-3-desc": "Experimenta tratamientos de nivel profesional diseñados para restaurar y rejuvenecer.",
+                "step-4-title": "Seguimiento",
+                "step-4-desc": "Soporte continuo y ajustes para asegurar que tu piel siga prosperando.",
+                "products-title": "Más Vendidos",
+                "sale-badge": "Oferta",
+                "add-to-bag": 'Añadir <i class="fas fa-shopping-bag"></i>',
+                "prod-1-cat": "Sérum",
+                "prod-1-title": "Sérum Age Reverse",
+                "prod-2-cat": "Tónico",
+                "prod-2-title": "Tónico Facial Equilibrante",
+                "prod-3-cat": "Cuerpo",
+                "prod-3-title": "Leche Corporal Iluminadora",
+                "prod-4-cat": "Cuerpo",
+                "prod-4-title": "Gel de Ducha Iluminador",
+                "view-all": 'Ver Todos los Productos <i class="fas fa-arrow-right" style="font-size: 10px;"></i>',
+                "ritual-title": "El Ritual",
+                "testimonial-title": "Palabras de nuestra comunidad",
+                "testimonial-text": '"El Sérum Age Reverse transformó completamente mi piel. Es el primer producto que realmente cumple su promesa. Mi cutis nunca se ha visto tan saludable."',
+                "blog-title": "El Diario",
+                "blog-1-cat": "Consejos de Piel",
+                "blog-1-title": "Consejos de cuidado de la piel de una dermatóloga",
+                "blog-1-desc": "Creemos que la belleza es un espejo secreto. Descubre los hábitos diarios que promueven una piel radiante.",
+                "blog-2-cat": "Bienestar",
+                "blog-2-title": "La belleza interior es la mejor belleza",
+                "blog-2-desc": "Nutre tu cuerpo desde dentro. Explorando la conexión entre la dieta y una piel radiante.",
+                "blog-3-cat": "Rituales",
+                "blog-3-title": "El Arte de Desacelerar",
+                "blog-3-desc": "Transforma tu rutina de cuidado de la piel en un ritual consciente. Consejos para una noche más intencional.",
+                "read-article": "Leer Artículo",
+                "directions": 'Obtener Direcciones <i class="fas fa-arrow-right" style="font-size: 9px;"></i>',
+                "footer-treatments": "Tratamientos",
+                "footer-nail": "Uñas",
+                "footer-appliances": "Aparatos",
+                "footer-quick": "Enlaces Rápidos",
+                "footer-about": "Sobre nosotros",
+                "footer-contact": "Contáctanos",
+                "footer-faq": "FAQ",
+                "footer-privacy": "Política de Privacidad",
+                "footer-terms": "Términos y Condiciones",
+                "footer-contact-title": "Contacto",
+                "footer-bottom": "&copy; 2023 Glass Skin Effect. Todos los derechos reservados.",
+                "whatsapp-tooltip": "Habla con nosotros"
+            },
+            en: {
+                "top-bar": 'Complimentary beauty gift with orders over $100. <a href="#">Discover</a>',
+                "nav-home": "Home",
+                "nav-about": "About",
+                "nav-skincare": "Skincare",
+                "nav-bodycare": "Body",
+                "nav-treatments": "Treatments",
+                "nav-journal": "Journal",
+                "nav-contact": "Contact",
+                "hero-micro": "100% Organic · Natural Skincare",
+                "hero-title": "Naturally <em>Yours</em><br>Organic Skincare",
+                "hero-desc": "Elevate your daily ritual with high-performance botanicals, crafted for your everyday glow.",
+                "hero-placeholder": "Enter your email address",
+                "hero-btn": 'Notify Me <i class="fas fa-arrow-right" style="font-size: 10px;"></i>',
+                "hero-cta": 'Discover the Collection <i class="fas fa-arrow-right" style="font-size: 10px;"></i>',
+                "scroll-hint": "Scroll to discover",
+                "about-title": "Our <em>Story</em>",
+                "about-p1": "Welcome to Glass Skin Effect. We are a home-based organic skincare manufacturer dedicated to bringing you a range of high-quality products made from 100% organic ingredients.",
+                "about-p2": "Every formula is crafted with intention, blending science and nature to create a ritual that nourishes your skin and elevates your senses.",
+                "about-btn": 'Discover More <i class="fas fa-arrow-right" style="font-size: 10px;"></i>',
+                "offers-title": "Our Expertise",
+                "offer-1-title": "Organic Solution",
+                "offer-1-desc": "Pure botanical extracts",
+                "offer-2-title": "Treatment",
+                "offer-2-desc": "Targeted skin therapies",
+                "offer-3-title": "Products",
+                "offer-3-desc": "Curated skincare essentials",
+                "process-title": "Your Journey to <em>Radiance</em>",
+                "process-desc": "A personalized approach to skincare, designed to deliver visible results at every step.",
+                "step-1-title": "Consultation",
+                "step-1-desc": "We begin with a detailed analysis of your skin's unique needs and concerns.",
+                "step-2-title": "Personal Routine",
+                "step-2-desc": "Receive a tailored regimen featuring our organic, high-performance formulations.",
+                "step-3-title": "Treatment",
+                "step-3-desc": "Experience professional-grade treatments designed to restore and rejuvenate.",
+                "step-4-title": "Follow-up",
+                "step-4-desc": "Ongoing support and adjustments to ensure your skin continues to thrive.",
+                "products-title": "Bestsellers",
+                "sale-badge": "Sale",
+                "add-to-bag": 'Add to Bag <i class="fas fa-shopping-bag"></i>',
+                "prod-1-cat": "Serum",
+                "prod-1-title": "Age Reverse Serum",
+                "prod-2-cat": "Toner",
+                "prod-2-title": "Balancing Face Toner",
+                "prod-3-cat": "Body",
+                "prod-3-title": "Brightening Body Milk",
+                "prod-4-cat": "Body",
+                "prod-4-title": "Brightening Body Wash",
+                "view-all": 'View All Products <i class="fas fa-arrow-right" style="font-size: 10px;"></i>',
+                "ritual-title": "The Ritual",
+                "testimonial-title": "Words from our community",
+                "testimonial-text": '"The Age Reverse Serum completely transformed my skin. It\'s the first product that actually delivers on its promise. My complexion has never looked healthier."',
+                "blog-title": "The Journal",
+                "blog-1-cat": "Skin Advice",
+                "blog-1-title": "Skin Care advice from a dermatologist",
+                "blog-1-desc": "We believe that beauty is a secret mirror. Discover the daily habits that promote radiant skin.",
+                "blog-2-cat": "Wellness",
+                "blog-2-title": "Inner Beauty is the best beauty",
+                "blog-2-desc": "Nourish your body from within. Exploring the connection between diet and a glowing complexion.",
+                "blog-3-cat": "Rituals",
+                "blog-3-title": "The Art of Slowing Down",
+                "blog-3-desc": "Transform your skincare routine into a mindful ritual. Tips for a more intentional evening.",
+                "read-article": "Read Article",
+                "directions": 'Get Directions <i class="fas fa-arrow-right" style="font-size: 9px;"></i>',
+                "footer-treatments": "Treatments",
+                "footer-nail": "Nail",
+                "footer-appliances": "Appliances",
+                "footer-quick": "Quick Links",
+                "footer-about": "About us",
+                "footer-contact": "Contact us",
+                "footer-faq": "FAQ",
+                "footer-privacy": "Privacy Policy",
+                "footer-terms": "Terms and Conditions",
+                "footer-contact-title": "Contact",
+                "footer-bottom": "&copy; 2023 Glass Skin Effect. All rights reserved.",
+                "whatsapp-tooltip": "Talk to us"
+            }
+        };
+
+        // ================= I18N =================
+        function setLanguage(lang) {
+            const t = translations[lang];
+            if (!t) return;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = t[key];
+                    } else {
+                        el.innerHTML = t[key];
+                    }
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key]) el.placeholder = t[key];
+            });
+
+            document.querySelectorAll('.language-menu a').forEach(a => {
+                a.classList.toggle('active', a.getAttribute('data-lang') === lang);
+            });
+
+            const label = document.getElementById('currentLangLabel');
+            if (label) label.textContent = lang.toUpperCase();
+
+            document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const langParam = urlParams.get('lang');
+        const browserLang = navigator.language.slice(0, 2);
+        const defaultLang = langParam || (translations[browserLang] ? browserLang : 'pt');
+
+        setLanguage(defaultLang);
+
+        // ================= LANGUAGE DROPDOWN =================
+        const languageDropdown = document.querySelector('.language-dropdown');
+        const languageBtn = document.getElementById('languageBtn');
+
+        languageBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = languageDropdown.classList.toggle('open');
+            languageBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.addEventListener('click', () => {
+            languageDropdown.classList.remove('open');
+            languageBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        document.querySelectorAll('.language-menu a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const lang = link.getAttribute('data-lang');
+                setLanguage(lang);
+                languageDropdown.classList.remove('open');
+                languageBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // ================= MENU MOBILE =================
         const menuToggle = document.getElementById('menuToggle');
         const mainNav = document.getElementById('mainNav');
 
@@ -1002,21 +1355,19 @@
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') {
                 closeMenu();
+                languageDropdown.classList.remove('open');
             }
         });
 
-        // ANIMAÇÃO FADE UP
+        // ================= FADE UP =================
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('visible');
             });
         }, { threshold: 0.1 });
-
         document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-        // HEADER SHRINK ON SCROLL
+        // ================= HEADER SHRINK =================
         const header = document.getElementById('header');
         window.addEventListener('scroll', () => {
             header.classList.toggle('scrolled', window.scrollY > 60);
